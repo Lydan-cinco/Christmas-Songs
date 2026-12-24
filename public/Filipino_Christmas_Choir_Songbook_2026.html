@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=yes" />
+  <meta name="description" content="Filipino Christmas Choir Songbook 2026 — Our Lady of the Holy Rosary Catholic Church, Louisburg, NC. Works offline and in Facebook Messenger preview." />
+  <title>Filipino Christmas Choir Songbook 2026 — Our Lady of the Holy Rosary</title>
+  <style>
+    /* =====================================================================
+       Filipino Christmas Choir Songbook 2026
+       Our Lady of the Holy Rosary Catholic Church — Louisburg, NC
+       100% Standalone HTML5 + CSS3 + Progressive-Enhancement Vanilla JS
+       - Zero external dependencies (no CDN, no web fonts, no external images)
+       - Works WITH JavaScript OFF (Facebook Messenger preview / iOS Quick Look)
+       - Full interactive controls when opened in Safari, Chrome, Edge, Firefox
+       ===================================================================== */
+
+    :root {
+      --bg-page: #faf5eb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3ead8;
+      --bg-chorus: #fdf8ee;
+      --text-main: #24191b;
+      --text-muted: #5e4b4f;
+      --burgundy: #6d1a28;
+      --burgundy-dark: #4f111c;
+      --burgundy-soft: #f5e6e8;
+      --gold: #c59b27;
+      --gold-text: #7d5f0a;
+      --gold-light: #e7cb77;
+      --border: #dfd1b8;
+      --shadow: 0 2px 10px rgba(60, 20, 28, 0.08);
+      --lyric-size: 18px;
+      --radius: 10px;
+      --max-w: 920px;
+    }
+
+    html.dark-mode {
+      --bg-page: #181113;
+      --bg-surface: #241a1d;
+      --bg-subtle: #2f2226;
+      --bg-chorus: #2a1d20;
+      --text-main: #f8f1e5;
+      --text-muted: #ccbcb4;
+      --burgundy: #a93b4f;
+      --burgundy-dark: #88293b;
+      --burgundy-soft: #3a2026;
+      --gold: #e2be5b;
+      --gold-text: #e8c971;
+      --gold-light: #f0d78b;
+      --border: #463237;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Hide JS-only controls when JS is disabled (e.g., Messenger preview) so ZERO dead buttons appear */
+    html:not(.js-enabled) .js-only {
+      display: none !important;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(92px + env(safe-area-inset-bottom, 0px)) 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--burgundy);
+    }
+
+    html.dark-mode a {
+      color: var(--gold-light);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 8px;
+      top: 8px;
+    }
+
+    /* Sticky Top Toolbar */
+    .top-bar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--burgundy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .top-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      min-height: 40px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mini svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 40px;
+      min-width: 40px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .tool-btn:hover,
+    .tool-btn:active {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .tool-btn-gold {
+      background-color: var(--gold);
+      border-color: var(--gold-light);
+      color: #24191b;
+    }
+
+    .tool-btn-gold:hover,
+    .tool-btn-gold:active {
+      background-color: var(--gold-light);
+    }
+
+    .font-readout {
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff3d1;
+      padding: 0 2px;
+      min-width: 38px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+
+    /* Cover / Home Invitation (Page 1 of PDF) */
+    .hero {
+      background: linear-gradient(155deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      background-color: #6d1a28;
+      color: #ffffff;
+      border-radius: var(--radius);
+      border: 2px solid var(--gold);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      scroll-margin-top: 112px;
+    }
+
+    .hero-emblem {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .hero-kicker {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .hero-invite {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-style: italic;
+      color: #f4e6e8;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 5vw, 36px);
+      line-height: 1.18;
+      font-weight: bold;
+      color: #ffffff;
+      overflow-wrap: break-word;
+    }
+
+    .hero-event-time {
+      display: inline-block;
+      margin: 12px auto 10px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-light);
+      background-color: rgba(0, 0, 0, 0.22);
+      color: #fff4d6;
+      font-size: clamp(14px, 3vw, 17px);
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .hero-welcome {
+      margin: 4px 0 4px;
+      font-size: 16px;
+      font-weight: bold;
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-verse {
+      margin: 0 auto 14px;
+      max-width: 460px;
+      font-size: 13.5px;
+      font-style: italic;
+      color: #f4e6e8;
+    }
+
+    .hero-parish {
+      margin: 0 0 4px;
+      font-size: clamp(16px, 3.2vw, 20px);
+      font-weight: bold;
+      color: #fff4d6;
+    }
+
+    .hero-address {
+      margin: 0;
+      font-size: 14px;
+      color: #f4e6e8;
+      line-height: 1.5;
+    }
+
+    .hero-address a {
+      color: var(--gold-light);
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .hero-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: #24191b;
+    }
+    .btn-primary:hover {
+      background-color: var(--gold-light);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ffffff;
+      border-color: var(--gold-light);
+    }
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Native <details> Messenger Guide (works with JS ON or OFF) */
+    .messenger-box {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .messenger-box h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--burgundy);
+    }
+
+    html.dark-mode .messenger-box h2 {
+      color: var(--gold-light);
+    }
+
+    .messenger-highlight {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      border-radius: 7px;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+
+    .guide-details summary {
+      display: inline-block;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: bold;
+      color: var(--burgundy);
+      padding: 6px 0;
+      min-height: 36px;
+      user-select: none;
+    }
+
+    html.dark-mode .guide-details summary {
+      color: var(--gold-light);
+    }
+
+    .device-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .device-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .device-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .device-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--burgundy);
+      font-size: 14px;
+    }
+
+    html.dark-mode .device-card strong {
+      color: var(--gold-light);
+    }
+
+    .device-card ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .device-card li {
+      margin-bottom: 3px;
+    }
+
+    /* Search Panel (JS-enhanced) */
+    .search-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--burgundy);
+    }
+
+    html.dark-mode .search-label {
+      color: var(--gold-light);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 16px;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .search-input:focus {
+      border-color: var(--burgundy);
+      outline: none;
+    }
+
+    html.dark-mode .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-clear {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .search-status {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Table of Contents */
+    .toc-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 112px;
+    }
+
+    .toc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .toc-header h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--burgundy);
+    }
+
+    html.dark-mode .toc-header h2 {
+      color: var(--gold-light);
+    }
+
+    .toc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .small-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .small-btn:hover {
+      background-color: var(--burgundy-soft);
+      border-color: var(--burgundy);
+    }
+
+    .toc-group {
+      margin-bottom: 16px;
+    }
+    .toc-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .toc-group-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .toc-group-link {
+      color: var(--gold-text);
+      text-decoration: none;
+    }
+
+    .toc-group-link:hover {
+      text-decoration: underline;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .toc-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text-main);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .toc-link:hover,
+    .toc-link.is-active {
+      background-color: var(--burgundy-soft);
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+      font-weight: bold;
+    }
+
+    html.dark-mode .toc-link:hover,
+    html.dark-mode .toc-link.is-active {
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .toc-num {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--burgundy);
+      min-width: 24px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    html.dark-mode .toc-num {
+      color: var(--gold-light);
+    }
+
+    .toc-name {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .toc-part-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    /* Native HTML5 <details>/<summary> Collapsible Sections (NO JS required!) */
+    details.song-section {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 112px;
+    }
+
+    summary.section-toggle {
+      list-style: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      padding: 14px 18px;
+      background-color: var(--burgundy);
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    summary.section-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    summary.section-toggle:hover {
+      background-color: var(--burgundy-dark);
+    }
+
+    details.song-section:not([open]) summary.section-toggle {
+      border-bottom: none;
+    }
+
+    .section-toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .section-toggle-title {
+      font-size: clamp(18px, 3.6vw, 22px);
+      font-weight: bold;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .section-toggle-sub {
+      font-size: 12.5px;
+      color: var(--gold-light);
+    }
+
+    .section-chevron {
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1;
+      color: var(--gold-light);
+      min-width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    details.song-section[open] .section-chevron::before {
+      content: "\2212";
+    }
+
+    details.song-section:not([open]) .section-chevron::before {
+      content: "+";
+    }
+
+    .section-body {
+      padding: 12px 14px 18px;
+    }
+
+    /* Song Cards */
+    .song-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: 112px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .song-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .song-card.is-current {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 2px rgba(109, 26, 40, 0.16);
+    }
+
+    html.dark-mode .song-card.is-current {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(226, 190, 91, 0.25);
+    }
+
+    .song-card.is-hidden {
+      display: none;
+    }
+
+    .song-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .song-meta {
+      margin: 0 0 5px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--gold-text);
+    }
+
+    .song-title {
+      margin: 0;
+      font-size: clamp(21px, 4.2vw, 27px);
+      line-height: 1.22;
+      color: var(--burgundy);
+      font-weight: bold;
+      overflow-wrap: break-word;
+    }
+
+    html.dark-mode .song-title {
+      color: var(--gold-light);
+    }
+
+    .song-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .song-lyrics {
+      font-size: var(--lyric-size);
+      line-height: 1.72;
+      color: var(--text-main);
+      overflow-wrap: break-word;
+    }
+
+    .lyric-block {
+      margin-bottom: 16px;
+    }
+
+    .lyric-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .lyric-block.is-chorus {
+      background-color: var(--bg-chorus);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px 14px;
+      font-weight: bold;
+    }
+
+    .block-label {
+      margin: 0 0 5px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    html.dark-mode .block-label {
+      color: var(--gold-light);
+    }
+
+    .lyric-block p.line {
+      margin: 0 0 2px;
+    }
+
+    .lyric-pause {
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-text);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lyric-pause::before,
+    .lyric-pause::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .lyric-direction {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-style: italic;
+      font-weight: bold;
+      color: var(--burgundy);
+    }
+
+    html.dark-mode .lyric-direction {
+      color: var(--gold-light);
+    }
+
+    .psalm-note {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      border-radius: 6px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .song-actions {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .card-btn:hover:not(.is-disabled):not(:disabled) {
+      background-color: var(--burgundy-soft);
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    html.dark-mode .card-btn:hover:not(.is-disabled):not(:disabled) {
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .card-btn.is-disabled,
+    .card-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .card-btn-copy {
+      background-color: var(--burgundy);
+      color: #ffffff;
+      border-color: var(--burgundy);
+    }
+
+    .card-btn-copy:hover:not(:disabled) {
+      background-color: var(--burgundy-dark);
+      color: #ffffff;
+    }
+
+    .no-results {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .no-results h3 {
+      margin: 0 0 8px;
+      color: var(--burgundy);
+    }
+
+    html.dark-mode .no-results h3 {
+      color: var(--gold-light);
+    }
+
+    /* Sticky Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      background-color: var(--bg-surface);
+      border-top: 2px solid var(--gold);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--burgundy);
+      background-color: var(--burgundy);
+      color: #ffffff;
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .nav-btn:hover:not(.is-disabled):not(:disabled) {
+      background-color: var(--burgundy-dark);
+    }
+
+    .nav-btn.is-disabled,
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .bottom-status {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+      overflow: hidden;
+    }
+
+    .bottom-status strong {
+      display: block;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Floating Back to Top Link */
+    .back-to-top {
+      position: fixed;
+      right: 14px;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background-color: var(--burgundy);
+      color: #ffffff;
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    html.js-enabled .back-to-top {
+      display: none;
+    }
+
+    html.js-enabled .back-to-top.is-visible {
+      display: inline-flex;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 250;
+      background-color: #24191b;
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+
+    .toast.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 20px 14px;
+      border-top: 2px solid var(--gold);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: var(--burgundy);
+    }
+
+    html.dark-mode footer strong {
+      color: var(--gold-light);
+    }
+
+    /* Share Fallback Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: rgba(0, 0, 0, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      color: var(--burgundy);
+      font-size: 20px;
+    }
+
+    html.dark-mode .modal-card h3 {
+      color: var(--gold-light);
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Arial, Tahoma, sans-serif;
+      font-size: 14px;
+      margin: 10px 0 14px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Small phone adjustments */
+    @media (max-width: 480px) {
+      .container {
+        padding: 12px 10px 28px;
+      }
+      .top-bar-inner {
+        padding: 7px 8px;
+      }
+      .brand-mini {
+        font-size: 14px;
+      }
+      .tool-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .song-card {
+        padding: 14px 12px;
+      }
+      .nav-btn {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      .hero {
+        padding: 22px 14px;
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      .top-bar,
+      .bottom-nav,
+      .back-to-top,
+      .search-panel,
+      .messenger-box,
+      .song-actions,
+      .hero-actions,
+      .toc-controls,
+      .toast,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .hero {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 2px solid #6d1a28 !important;
+        box-shadow: none !important;
+      }
+
+      .hero h1,
+      .hero-parish,
+      .hero-address,
+      .hero-address a,
+      .hero-kicker,
+      .hero-invite,
+      .hero-event-time,
+      .hero-welcome,
+      .hero-verse {
+        color: #111111 !important;
+        background: transparent !important;
+      }
+
+      .hero-event-time {
+        border-color: #6d1a28 !important;
+      }
+
+      details.song-section {
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      summary.section-toggle {
+        background: #f5f0e6 !important;
+        color: #6d1a28 !important;
+        border: 1px solid #6d1a28 !important;
+      }
+
+      .section-toggle-title,
+      .section-toggle-sub {
+        color: #111111 !important;
+      }
+
+      .section-chevron {
+        display: none !important;
+      }
+
+      .song-card {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .lyric-block.is-chorus {
+        background: #f7f4ee !important;
+        border: 1px solid #cccccc !important;
+      }
+
+      .song-title,
+      .block-label {
+        color: #6d1a28 !important;
+      }
+
+      .print-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Songbook</a>
+
+  <!-- Sticky Top Bar: Real <a href> links work EVEN inside Messenger preview without JS -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <a href="#home" class="brand-mini" id="btnHomeBrand" aria-label="Go to Home Screen">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l2.35 6.85L21 11.2l-5.6 4.1 2.15 6.7L12 17.85 6.45 22l2.15-6.7L3 11.2l6.65-2.35L12 2z" fill="#e7cb77"/>
+        </svg>
+        <span>OLHR Choir 2026</span>
+      </a>
+
+      <div class="toolbar-buttons" role="toolbar" aria-label="Songbook controls">
+        <a href="#home" class="tool-btn" id="btnHome">Home</a>
+        <a href="#table-of-contents" class="tool-btn" id="btnToc">TOC</a>
+        <button type="button" class="tool-btn js-only" id="btnFontDec" aria-label="Decrease font size">A&minus;</button>
+        <span class="font-readout js-only" id="fontReadout" aria-live="polite">100%</span>
+        <button type="button" class="tool-btn js-only" id="btnFontInc" aria-label="Increase font size">A+</button>
+        <button type="button" class="tool-btn js-only" id="btnTheme" aria-label="Toggle Dark Mode">Dark</button>
+        <button type="button" class="tool-btn js-only" id="btnPrint" aria-label="Print Songbook">Print</button>
+        <button type="button" class="tool-btn tool-btn-gold js-only" id="btnShare" aria-label="Share Songbook">Share</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Home / Cover Screen (Exact Page 1 details from PDF) -->
+    <section id="home" class="hero" aria-label="Songbook Home">
+      <svg class="hero-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" stroke="#e7cb77" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path d="M24 5L27.9 18.1L41 24L27.9 29.9L24 43L20.1 29.9L7 24L20.1 18.1L24 5Z" fill="#e7cb77"/>
+        <rect x="22.4" y="16.5" width="3.2" height="15" rx="0.8" fill="#6d1a28"/>
+        <rect x="18.2" y="20.6" width="11.6" height="3.2" rx="0.8" fill="#6d1a28"/>
+      </svg>
+
+      <p class="hero-kicker">Our Lady of the Rosary Catholic Church</p>
+      <p class="hero-invite">You are warmly invited to celebrate</p>
+      <h1>Christmas Eve<br />English Mass with Filipino Christmas Songs</h1>
+      <div class="hero-event-time">
+        Thursday, December 24, 2026<br />
+        10:00 PM
+      </div>
+      <p class="hero-welcome">All are welcome!</p>
+      <p class="hero-verse">&ldquo;For today in the city of David a savior has been born for you.&rdquo; &mdash; Luke 2:11</p>
+      <p class="hero-parish">Our Lady of the Holy Rosary</p>
+      <p class="hero-address">
+        2227 Highway 39 North, Louisburg NC<br />
+        <a href="tel:+19193400556">919-340-0556</a>
+      </p>
+
+      <div class="hero-actions">
+        <a href="#table-of-contents" class="btn-primary">Table of Contents</a>
+        <a href="#song-1" class="btn-secondary">Start Caroling</a>
+        <a href="#sec-mass" class="btn-secondary">Go to Holy Mass</a>
+      </div>
+    </section>
+
+    <!-- Facebook Messenger Instructions (native <details> works with JS ON or OFF) -->
+    <section class="messenger-box" aria-label="How to open from Facebook Messenger">
+      <h2>How to Open This Songbook Offline</h2>
+      <p class="messenger-highlight">
+        Download this HTML file from Messenger, save it to your phone, and open it using Safari or Chrome.
+      </p>
+      <details class="guide-details" open>
+        <summary>Show / Hide iPhone &amp; Android Steps</summary>
+        <div class="device-grid">
+          <div class="device-card">
+            <strong>iPhone / iPad (Safari)</strong>
+            <ol>
+              <li>In Facebook Messenger, tap the <strong>HTML file attachment</strong>.</li>
+              <li>Tap the <strong>Share</strong> icon and choose <strong>Save to Files</strong>.</li>
+              <li>Open the <strong>Files</strong> app and tap <strong>Filipino_Christmas_Choir_Songbook_2026.html</strong>.</li>
+              <li>Tap <strong>Share &rarr; Open in Safari</strong> (or Chrome) for full Search, Dark Mode, Copy &amp; Font Size controls!</li>
+            </ol>
+          </div>
+          <div class="device-card">
+            <strong>Android Phone / Tablet (Chrome)</strong>
+            <ol>
+              <li>In Facebook Messenger, tap the <strong>HTML file attachment</strong> to download it.</li>
+              <li>Open your phone&rsquo;s <strong>Files</strong> or <strong>Downloads</strong> app.</li>
+              <li>Tap <strong>Filipino_Christmas_Choir_Songbook_2026.html</strong>.</li>
+              <li>Choose <strong>Chrome</strong> (or your browser) for full Search, Dark Mode, Copy &amp; Font Size controls!</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Live Search Songs (progressive enhancement — hidden automatically if JS is off) -->
+    <section class="search-panel js-only" aria-label="Search songs">
+      <label for="searchInput" class="search-label">Search Songs or Lyrics</label>
+      <div class="search-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Type a song title, section, or lyric..."
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear" id="btnClearSearch" aria-label="Clear search">Clear</button>
+      </div>
+      <p class="search-status" id="searchStatus" aria-live="polite">Showing all 20 songs and Mass parts.</p>
+    </section>
+
+    <!-- Pre-Rendered Table of Contents (100% clickable with OR without JavaScript!) -->
+    <section id="table-of-contents" class="toc-card" aria-label="Table of Contents">
+      <div class="toc-header">
+        <h2>Table of Contents</h2>
+        <div class="toc-controls js-only">
+          <button type="button" class="small-btn" id="btnExpandAll">Expand All</button>
+          <button type="button" class="small-btn" id="btnCollapseAll">Collapse All</button>
+        </div>
+      </div>
+      <div id="tocContainer">
+        <div class="toc-group">
+          <p class="toc-group-title"><a href="#sec-caroling" class="toc-group-link">Christmas Caroling</a></p>
+          <ul class="toc-list">
+            <li>
+              <a href="#song-1" class="toc-link" data-toc-index="0">
+                <span class="toc-num">1.</span>
+                <span class="toc-name">Christmas in Our Hearts</span>
+                <span class="toc-part-tag">Christmas Caroling</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-2" class="toc-link" data-toc-index="1">
+                <span class="toc-num">2.</span>
+                <span class="toc-name">Noche Buena</span>
+                <span class="toc-part-tag">Medley (Part 1)</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-3" class="toc-link" data-toc-index="2">
+                <span class="toc-num">3.</span>
+                <span class="toc-name">Sa May Bahay</span>
+                <span class="toc-part-tag">Medley (Part 2)</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-4" class="toc-link" data-toc-index="3">
+                <span class="toc-num">4.</span>
+                <span class="toc-name">Ang Pasko ay Sumapit</span>
+                <span class="toc-part-tag">Medley (Part 3)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <p class="toc-group-title"><a href="#sec-mass" class="toc-group-link">Holy Mass</a></p>
+          <ul class="toc-list">
+            <li>
+              <a href="#song-5" class="toc-link" data-toc-index="4">
+                <span class="toc-num">5.</span>
+                <span class="toc-name">Come O Ye Faithful</span>
+                <span class="toc-part-tag">Entrance Song</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-6" class="toc-link" data-toc-index="5">
+                <span class="toc-num">6.</span>
+                <span class="toc-name">Panginoon, Maawa Ka</span>
+                <span class="toc-part-tag">Kyrie</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-7" class="toc-link" data-toc-index="6">
+                <span class="toc-num">7.</span>
+                <span class="toc-name">Glory to God in the Highest</span>
+                <span class="toc-part-tag">Gloria</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-8" class="toc-link" data-toc-index="7">
+                <span class="toc-num">8.</span>
+                <span class="toc-name">First Reading, Psalm, Second Reading &amp; Gospel</span>
+                <span class="toc-part-tag">Responsorial Psalm</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-9" class="toc-link" data-toc-index="8">
+                <span class="toc-num">9.</span>
+                <span class="toc-name">Paghahandog ng Sarili</span>
+                <span class="toc-part-tag">Offertory</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-10" class="toc-link" data-toc-index="9">
+                <span class="toc-num">10.</span>
+                <span class="toc-name">Holy Holy</span>
+                <span class="toc-part-tag">Holy</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-11" class="toc-link" data-toc-index="10">
+                <span class="toc-num">11.</span>
+                <span class="toc-name">When We Eat This Bread</span>
+                <span class="toc-part-tag">Memorial Acclamation</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-12" class="toc-link" data-toc-index="11">
+                <span class="toc-num">12.</span>
+                <span class="toc-name">The Great Amen</span>
+                <span class="toc-part-tag">Great Amen</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-13" class="toc-link" data-toc-index="12">
+                <span class="toc-num">13.</span>
+                <span class="toc-name">The Lord&#39;s Prayer</span>
+                <span class="toc-part-tag">Our Father</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-14" class="toc-link" data-toc-index="13">
+                <span class="toc-num">14.</span>
+                <span class="toc-name">Agnus Dei</span>
+                
+              </a>
+            </li>
+            <li>
+              <a href="#song-15" class="toc-link" data-toc-index="14">
+                <span class="toc-num">15.</span>
+                <span class="toc-name">Silent Night</span>
+                <span class="toc-part-tag">Communion Songs</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-16" class="toc-link" data-toc-index="15">
+                <span class="toc-num">16.</span>
+                <span class="toc-name">Himig ng Pasko</span>
+                <span class="toc-part-tag">Communion Songs</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-17" class="toc-link" data-toc-index="16">
+                <span class="toc-num">17.</span>
+                <span class="toc-name">O Holy Night</span>
+                <span class="toc-part-tag">Communion Songs</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-18" class="toc-link" data-toc-index="17">
+                <span class="toc-num">18.</span>
+                <span class="toc-name">Soul of Christ (Anima Christi)</span>
+                <span class="toc-part-tag">Soul of Christ</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <p class="toc-group-title"><a href="#sec-recessional" class="toc-group-link">Recessional Songs</a></p>
+          <ul class="toc-list">
+            <li>
+              <a href="#song-19" class="toc-link" data-toc-index="18">
+                <span class="toc-num">19.</span>
+                <span class="toc-name">Pasko na Naman</span>
+                <span class="toc-part-tag">Recessional Songs</span>
+              </a>
+            </li>
+            <li>
+              <a href="#song-20" class="toc-link" data-toc-index="19">
+                <span class="toc-num">20.</span>
+                <span class="toc-name">Joy to the World</span>
+                <span class="toc-part-tag">Recessional Songs</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty search message -->
+    <div id="noResults" class="no-results js-only" role="status">
+      <h3>No matching songs found</h3>
+      <p>Try searching a different word or clear your search to view all songs.</p>
+      <button type="button" class="small-btn" id="btnResetSearch">Show All Songs</button>
+    </div>
+
+    <!-- Pre-Rendered Collapsible Sections (<details open>) with ALL 20 Songs -->
+    <div id="sectionsContainer">
+    <details id="sec-caroling" class="song-section" open>
+      <summary class="section-toggle">
+        <span class="section-toggle-text">
+          <span class="section-toggle-title">Christmas Caroling</span>
+          <span class="section-toggle-sub">A. Caroling — 4 songs (Christmas in Our Hearts &amp; Filipino Christmas Medley)</span>
+        </span>
+        <span class="section-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="section-body">
+        <article id="song-1" class="song-card" data-song-index="0">
+          <div class="song-header">
+            <p class="song-meta">No. 1 &middot; Christmas Caroling</p>
+            <h3 class="song-title">Christmas in Our Hearts</h3>
+            <p class="song-subtitle">Solo &amp; ALL</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">(Solo)</p>
+              <p class="line">Whenever I see girls and boys selling lanterns on the street</p>
+              <p class="line">I remember the child in the manger as he sleeps</p>
+              <p class="line">Wherever there are people giving gifts, exchanging cards</p>
+              <p class="line">I believe that Christmas is truly in their hearts</p>
+            </div>
+            <div class="lyric-block">
+              <p class="line">Let&#39;s light our Christmas trees for a bright tomorrow</p>
+              <p class="line">Where nations are at peace, and all are one in God</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">(ALL)</p>
+              <p class="line">Let&#39;s sing Merry Christmas and a happy holiday</p>
+              <p class="line">This season may we never forget the love we have for Jesus</p>
+              <p class="line">Let him be the one to guide us as another new year starts</p>
+              <p class="line">And may the spirit of Christmas be always in our hearts</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">(Solo)</p>
+              <p class="line">In every prayer and every song the community unites</p>
+              <p class="line">Celebrating the birth of our savior Jesus Christ</p>
+              <p class="line">Let love like that starlight on that first Christmas morn</p>
+              <p class="line">Lead us back to the manger where Christ the child was born</p>
+            </div>
+            <div class="lyric-block">
+              <p class="line">So come let us rejoice, come and sing the Christmas carol</p>
+              <p class="line">With one big joyful voice proclaim the name of the Lord</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">(ALL)</p>
+              <p class="line">Let&#39;s sing Merry Christmas and a happy holiday</p>
+              <p class="line">This season may we never forget the love we have for Jesus</p>
+              <p class="line">Let him be the one to guide us as another new year starts</p>
+              <p class="line">And may the spirit of Christmas be always in our hearts</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="line">Let&#39;s sing Merry Christmas and a happy holiday</p>
+              <p class="line">The season may we never forget the love we have for Jesus</p>
+              <p class="line">Let him be the one to guide us as another new year starts</p>
+              <p class="line">And may the spirit of Christmas be always in our hearts</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="0" aria-label="Copy lyrics for Christmas in Our Hearts">Copy Lyrics</button>
+            <span class="card-btn is-disabled" aria-disabled="true">&larr; Prev Song</span>
+            <a href="#song-2" class="card-btn" data-jump-index="1">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-2" class="song-card" data-song-index="1">
+          <div class="song-header">
+            <p class="song-meta">No. 2 &middot; Filipino Christmas Medley (Part 1)</p>
+            <h3 class="song-title">Noche Buena</h3>
+            <p class="song-subtitle">Christmas Medley — Tagalog</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">[Verse 1]</p>
+              <p class="line">Kay sigla ng gabi</p>
+              <p class="line">Ang lahat ay kay saya</p>
+              <p class="line">Nagluto ang Ate ng manok na tinola</p>
+              <p class="line">Sa bahay ng Kuya ay mayro&#39;ng litsonan pa</p>
+              <p class="line">Ang bawat tahanan may handang iba&#39;t-iba</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">[Chorus]</p>
+              <p class="line">Tayo na giliw</p>
+              <p class="line">Magsalo na tayo</p>
+              <p class="line">Mayro&#39;n na tayong</p>
+              <p class="line">Tinapay at keso</p>
+              <p class="line">&#39;Di ba Noche Buena</p>
+              <p class="line">Sa gabing ito</p>
+              <p class="line">At bukas ay araw ng Pasko</p>
+            </div>
+            <p class="lyric-direction">[Repeat Chorus]</p>
+            <div class="lyric-pause">PAUSE</div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="1" aria-label="Copy lyrics for Noche Buena">Copy Lyrics</button>
+            <a href="#song-1" class="card-btn" data-jump-index="0">&larr; Prev Song</a>
+            <a href="#song-3" class="card-btn" data-jump-index="2">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-3" class="song-card" data-song-index="2">
+          <div class="song-header">
+            <p class="song-meta">No. 3 &middot; Filipino Christmas Medley (Part 2)</p>
+            <h3 class="song-title">Sa May Bahay</h3>
+            <p class="song-subtitle">Christmas Medley — Tagalog</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">[Verse 1]</p>
+              <p class="line">Sa may bahay ang aming bati</p>
+              <p class="line">Merry Christmas na maluwalhati</p>
+              <p class="line">Ang pag-ibig, &#39;pag siyang naghari</p>
+              <p class="line">Araw-araw ay magiging Paskong lagi</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">[Verse 2]</p>
+              <p class="line">Ang sanhi po ng pagparito</p>
+              <p class="line">Hihingi po ng aginaldo</p>
+              <p class="line">Kung sakaling kami&#39;y perwisyo</p>
+              <p class="line">Pasensiya na &#39;pagkat kami&#39;y namamasko</p>
+            </div>
+            <div class="lyric-pause">PAUSE</div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="2" aria-label="Copy lyrics for Sa May Bahay">Copy Lyrics</button>
+            <a href="#song-2" class="card-btn" data-jump-index="1">&larr; Prev Song</a>
+            <a href="#song-4" class="card-btn" data-jump-index="3">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-4" class="song-card" data-song-index="3">
+          <div class="song-header">
+            <p class="song-meta">No. 4 &middot; Filipino Christmas Medley (Part 3)</p>
+            <h3 class="song-title">Ang Pasko ay Sumapit</h3>
+            <p class="song-subtitle">Christmas Medley — Tagalog</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">[Verse 1]</p>
+              <p class="line">Ang Pasko ay sumapit</p>
+              <p class="line">Tayo ay mangagsiawit</p>
+              <p class="line">Ng magagandang himig</p>
+              <p class="line">Dahil sa Diyos ay pag-ibig</p>
+              <p class="line">Nang si Kristo&#39;y isilang</p>
+              <p class="line">May tatlong haring nagsidalaw</p>
+              <p class="line">At ang bawat isa</p>
+              <p class="line">Ay nagsipaghandog ng tanging alay</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">[Chorus]</p>
+              <p class="line">Bagong taon ay magbagong-buhay</p>
+              <p class="line">Nang lumigaya ang ating bayan</p>
+              <p class="line">Tayo&#39;y magsikap upang makamtan natin ang</p>
+              <p class="line">Kasaganahan</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">[Verse 2]</p>
+              <p class="line">Tayo&#39;y mangagsiawit</p>
+              <p class="line">Habang ang mundo&#39;y tahimik</p>
+              <p class="line">Ang araw ay sumapit</p>
+              <p class="line">Sa sanggol na dulot ng langit</p>
+              <p class="line">Tayo ay magmahalan</p>
+              <p class="line">Ating sundin ang gintong aral</p>
+              <p class="line">At magbuhat ngayon</p>
+              <p class="line">Kahit hindi Pasko ay magbigayan!</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">[Repeat Chorus and Verse 2]</p>
+              <p class="line">At magbuhat ngayon</p>
+              <p class="line">Kahit hindi Pasko ay magbigayan!</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="3" aria-label="Copy lyrics for Ang Pasko ay Sumapit">Copy Lyrics</button>
+            <a href="#song-3" class="card-btn" data-jump-index="2">&larr; Prev Song</a>
+            <a href="#song-5" class="card-btn" data-jump-index="4">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <details id="sec-mass" class="song-section print-break" open>
+      <summary class="section-toggle">
+        <span class="section-toggle-text">
+          <span class="section-toggle-title">Holy Mass</span>
+          <span class="section-toggle-sub">B. Mass — Entrance, Kyrie, Gloria, Psalm, Offertory, Mass Responses, Communion &amp; Soul of Christ</span>
+        </span>
+        <span class="section-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="section-body">
+        <article id="song-5" class="song-card" data-song-index="4">
+          <div class="song-header">
+            <p class="song-meta">No. 5 &middot; Entrance Song</p>
+            <h3 class="song-title">Come O Ye Faithful</h3>
+            <p class="song-subtitle">English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">[Verse 1]</p>
+              <p class="line">O come, all ye faithful, joyful and triumphant,</p>
+              <p class="line">O come ye, O come ye to Bethlehem!</p>
+              <p class="line">Come, and behold Him, born the King of angels!</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">[Refrain]</p>
+              <p class="line">O come, let us adore Him;</p>
+              <p class="line">O come, let us adore Him;</p>
+              <p class="line">O come, let us adore Him, Christ, the Lord!</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">[Verse 2]</p>
+              <p class="line">Sing, choirs of angels; sing in exultation;</p>
+              <p class="line">sing, all ye citizens of heav&#39;n above!</p>
+              <p class="line">Glory to God, all glory in the highest!</p>
+            </div>
+            <p class="lyric-direction">(Repeat refrain)</p>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="4" aria-label="Copy lyrics for Come O Ye Faithful">Copy Lyrics</button>
+            <a href="#song-4" class="card-btn" data-jump-index="3">&larr; Prev Song</a>
+            <a href="#song-6" class="card-btn" data-jump-index="5">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-6" class="song-card" data-song-index="5">
+          <div class="song-header">
+            <p class="song-meta">No. 6 &middot; Kyrie</p>
+            <h3 class="song-title">Panginoon, Maawa Ka</h3>
+            <p class="song-subtitle">Kyrie Eleison — Tagalog</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">Panginoon, maawa Ka. Panginoon, maawa Ka.</p>
+              <p class="line">Panginoon, maa - wa Ka.</p>
+            </div>
+            <div class="lyric-block">
+              <p class="line">Kristo, maawa Ka. Kristo, maawa Ka.</p>
+              <p class="line">Kristo, Kristo, maawa Ka.</p>
+            </div>
+            <div class="lyric-block">
+              <p class="line">Panginoon, maawa Ka. Panginoon, maawa Ka.</p>
+              <p class="line">Panginoon, maawa Ka. Panginoon, maawa Ka.</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="5" aria-label="Copy lyrics for Panginoon, Maawa Ka">Copy Lyrics</button>
+            <a href="#song-5" class="card-btn" data-jump-index="4">&larr; Prev Song</a>
+            <a href="#song-7" class="card-btn" data-jump-index="6">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-7" class="song-card" data-song-index="6">
+          <div class="song-header">
+            <p class="song-meta">No. 7 &middot; Gloria</p>
+            <h3 class="song-title">Glory to God in the Highest</h3>
+            <p class="song-subtitle">English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">Glory to God in the highest,</p>
+              <p class="line">and on earth peace to people of good will.</p>
+              <p class="line">We praise you, we bless you,</p>
+              <p class="line">we adore you, we glorify you,</p>
+              <p class="line">we give you thanks for your great glory,</p>
+              <p class="line">Lord God, heavenly King,</p>
+              <p class="line">O God, almighty Father.</p>
+              <p class="line">Lord Jesus Christ, Only Begotten Son,</p>
+              <p class="line">Lord God, Lamb of God, Son of the Father,</p>
+              <p class="line">you take away the sins of the world,</p>
+              <p class="line">have mercy on us;</p>
+              <p class="line">you take away the sins of the world,</p>
+              <p class="line">receive our prayer;</p>
+              <p class="line">you are seated at the right hand of the Father,</p>
+              <p class="line">have mercy, have mercy on us.</p>
+              <p class="line">For you alone are the Holy One,</p>
+              <p class="line">you alone are the Lord,</p>
+              <p class="line">you alone are the Most High, Jesus Christ,</p>
+              <p class="line">with the Holy Spirit,</p>
+              <p class="line">in the glory of God the Father.</p>
+              <p class="line">Amen, amen.</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="6" aria-label="Copy lyrics for Glory to God in the Highest">Copy Lyrics</button>
+            <a href="#song-6" class="card-btn" data-jump-index="5">&larr; Prev Song</a>
+            <a href="#song-8" class="card-btn" data-jump-index="7">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-8" class="song-card" data-song-index="7">
+          <div class="song-header">
+            <p class="song-meta">No. 8 &middot; Responsorial Psalm</p>
+            <h3 class="song-title">First Reading, Psalm, Second Reading &amp; Gospel</h3>
+            <p class="song-subtitle">Liturgy of the Word</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">FIRST READING....</p>
+              <p class="line">PSALM....</p>
+              <p class="line">SECOND READING....</p>
+              <p class="line">GOSPEL...</p>
+            </div>
+            <p class="psalm-note">No psalm lyrics were included in the reference document. Please follow the parish readings and responsorial psalm for the Mass.</p>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="7" aria-label="Copy lyrics for First Reading, Psalm, Second Reading &amp; Gospel">Copy Lyrics</button>
+            <a href="#song-7" class="card-btn" data-jump-index="6">&larr; Prev Song</a>
+            <a href="#song-9" class="card-btn" data-jump-index="8">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-9" class="song-card" data-song-index="8">
+          <div class="song-header">
+            <p class="song-meta">No. 9 &middot; Offertory</p>
+            <h3 class="song-title">Paghahandog ng Sarili</h3>
+            <p class="song-subtitle">Preparation of Gifts / Offertory — Tagalog</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">[Verse 1]</p>
+              <p class="line">Kunin Mo O Diyos, at tanggapin Mo.</p>
+              <p class="line">Ang aking Kalayaan, ang aking kalooban,</p>
+              <p class="line">Ang Isip at gunita ko, lahat ng hawak ko</p>
+              <p class="line">Lahat ng loob ko. Lahat ay aking alay sa &#39;Yo.</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">[Verse 2]</p>
+              <p class="line">Mula sa &#39;Yo ang lahat ng ito</p>
+              <p class="line">Muli kong handog sa iyo, patnubayan Mo&#39;t</p>
+              <p class="line">Paghariang lahat ayon sa kalooban mo.</p>
+              <p class="line">Magutos Ka Panginoon ko, Dagling tatalima ako.</p>
+              <p class="line">Ipagkaloob Mo lamang ang pag-ibig Mo</p>
+              <p class="line">Ang lahat tatalikdan ko.</p>
+            </div>
+            <p class="lyric-direction">[Repeat Verse 2]</p>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="8" aria-label="Copy lyrics for Paghahandog ng Sarili">Copy Lyrics</button>
+            <a href="#song-8" class="card-btn" data-jump-index="7">&larr; Prev Song</a>
+            <a href="#song-10" class="card-btn" data-jump-index="9">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-10" class="song-card" data-song-index="9">
+          <div class="song-header">
+            <p class="song-meta">No. 10 &middot; Holy</p>
+            <h3 class="song-title">Holy Holy</h3>
+            <p class="song-subtitle">Sanctus — English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">Holy, Holy, Holy, Lord God of hosts.</p>
+              <p class="line">Heaven and earth are full of your glory.</p>
+              <p class="line">Hosanna! Hosanna in the highest</p>
+              <p class="line">Blessed is he who comes in the name of the Lord</p>
+              <p class="line">Hosanna! Hosanna in the highest</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="9" aria-label="Copy lyrics for Holy Holy">Copy Lyrics</button>
+            <a href="#song-9" class="card-btn" data-jump-index="8">&larr; Prev Song</a>
+            <a href="#song-11" class="card-btn" data-jump-index="10">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-11" class="song-card" data-song-index="10">
+          <div class="song-header">
+            <p class="song-meta">No. 11 &middot; Memorial Acclamation</p>
+            <h3 class="song-title">When We Eat This Bread</h3>
+            <p class="song-subtitle">English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">When we eat this bread and drink this cup,</p>
+              <p class="line">we proclaim your death, O Lord,</p>
+              <p class="line">Until you come again.</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="10" aria-label="Copy lyrics for When We Eat This Bread">Copy Lyrics</button>
+            <a href="#song-10" class="card-btn" data-jump-index="9">&larr; Prev Song</a>
+            <a href="#song-12" class="card-btn" data-jump-index="11">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-12" class="song-card" data-song-index="11">
+          <div class="song-header">
+            <p class="song-meta">No. 12 &middot; Great Amen</p>
+            <h3 class="song-title">The Great Amen</h3>
+            <p class="song-subtitle">English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">A-men A-men Aa-men Aa-men</p>
+              <p class="line">Aa-men</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="11" aria-label="Copy lyrics for The Great Amen">Copy Lyrics</button>
+            <a href="#song-11" class="card-btn" data-jump-index="10">&larr; Prev Song</a>
+            <a href="#song-13" class="card-btn" data-jump-index="12">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-13" class="song-card" data-song-index="12">
+          <div class="song-header">
+            <p class="song-meta">No. 13 &middot; Our Father</p>
+            <h3 class="song-title">The Lord&#39;s Prayer</h3>
+            <p class="song-subtitle">English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">Our Father, who art in heaven, hallowed be thy name; they kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread and forgive us our trespasses as we forgive those who trespass against us and lead us not into temptation but deliver us from evil.</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="12" aria-label="Copy lyrics for The Lord&#39;s Prayer">Copy Lyrics</button>
+            <a href="#song-12" class="card-btn" data-jump-index="11">&larr; Prev Song</a>
+            <a href="#song-14" class="card-btn" data-jump-index="13">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-14" class="song-card" data-song-index="13">
+          <div class="song-header">
+            <p class="song-meta">No. 14 &middot; Agnus Dei</p>
+            <h3 class="song-title">Agnus Dei</h3>
+            <p class="song-subtitle">Latin</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">Agnus dei qui tollis peccata mundi: misererenovis</p>
+              <p class="line">Agnus dei qui tollis peccata mundi: dona nobis pacem</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="13" aria-label="Copy lyrics for Agnus Dei">Copy Lyrics</button>
+            <a href="#song-13" class="card-btn" data-jump-index="12">&larr; Prev Song</a>
+            <a href="#song-15" class="card-btn" data-jump-index="14">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-15" class="song-card" data-song-index="14">
+          <div class="song-header">
+            <p class="song-meta">No. 15 &middot; Communion Songs</p>
+            <h3 class="song-title">Silent Night</h3>
+            <p class="song-subtitle">Communion Song 1 — English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">(Verse 1)</p>
+              <p class="line">Silent night, holy night, All is calm, all is bright Round yon virgin mother and Child.</p>
+              <p class="line">Holy Infant, so tender and mild, Sleep in heavenly peace, Sleep in heavenly peace.</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">(Verse 2)</p>
+              <p class="line">Silent night, holy night, Shepherds quake at the sight;</p>
+              <p class="line">Glories stream from heaven afar, Heavenly hosts sing Alleluia!</p>
+              <p class="line">Christ the Savior is born, Christ the Savior is born!</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="14" aria-label="Copy lyrics for Silent Night">Copy Lyrics</button>
+            <a href="#song-14" class="card-btn" data-jump-index="13">&larr; Prev Song</a>
+            <a href="#song-16" class="card-btn" data-jump-index="15">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-16" class="song-card" data-song-index="15">
+          <div class="song-header">
+            <p class="song-meta">No. 16 &middot; Communion Songs</p>
+            <h3 class="song-title">Himig ng Pasko</h3>
+            <p class="song-subtitle">Communion Song 2 — Tagalog</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">[Verse 1]</p>
+              <p class="line">Malamig ang simoy ng hangin</p>
+              <p class="line">Kay saya ng bawat damdamin</p>
+              <p class="line">Ang tibok ng puso sa dibdib</p>
+              <p class="line">Para bang hulog na ng langit</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">[Refrain]</p>
+              <p class="line">Himig pasko&#39;y laganap</p>
+              <p class="line">Mayro&#39;ng sigla ang lahat</p>
+              <p class="line">Walang kalungkutan</p>
+              <p class="line">Lubos ang kasiyahan</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">[Verse 2]</p>
+              <p class="line">Himig ng pasko&#39;y umiiral</p>
+              <p class="line">Sa loob ng bawat tahanan</p>
+              <p class="line">Masaya ang mga tanawin</p>
+              <p class="line">May awit ang simoy ng hangin</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">[Ending]</p>
+              <p class="line">Ang tibok ng puso sa dibdib</p>
+              <p class="line">Para bang hulog na ng langit</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="15" aria-label="Copy lyrics for Himig ng Pasko">Copy Lyrics</button>
+            <a href="#song-15" class="card-btn" data-jump-index="14">&larr; Prev Song</a>
+            <a href="#song-17" class="card-btn" data-jump-index="16">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-17" class="song-card" data-song-index="16">
+          <div class="song-header">
+            <p class="song-meta">No. 17 &middot; Communion Songs</p>
+            <h3 class="song-title">O Holy Night</h3>
+            <p class="song-subtitle">Communion Song 3 — English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">(Verse 1)</p>
+              <p class="line">O holy night! The stars are brightly shining,</p>
+              <p class="line">It is the night of the dear Savior&#39;s birth.</p>
+              <p class="line">Long lay the world in sin and error pining,</p>
+              <p class="line">Till He appeared and the soul felt its worth.</p>
+              <p class="line">A thrill of hope the weary world rejoices,</p>
+              <p class="line">For yonder breaks a new and glorious morn.</p>
+              <p class="line">Fall on your knees! Oh hear the angel voices!</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">(Chorus)</p>
+              <p class="line">O night divine! O night when Christ was born.</p>
+              <p class="line">O night, O holy night, O night divine!</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="16" aria-label="Copy lyrics for O Holy Night">Copy Lyrics</button>
+            <a href="#song-16" class="card-btn" data-jump-index="15">&larr; Prev Song</a>
+            <a href="#song-18" class="card-btn" data-jump-index="17">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-18" class="song-card" data-song-index="17">
+          <div class="song-header">
+            <p class="song-meta">No. 18 &middot; Soul of Christ</p>
+            <h3 class="song-title">Soul of Christ (Anima Christi)</h3>
+            <p class="song-subtitle">After Communion — English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="line">Soul of Christ bless me. Body of Christ, save me.</p>
+              <p class="line">Blood of Christ, purify me.</p>
+              <p class="line">Water flowing from His side, sanctify and wash me.</p>
+              <p class="line">The Passion and cross of Christ, strengthens me.</p>
+              <p class="line">Within Your wounds, hide me and keep me safe from my enemies</p>
+              <p class="line">In hour of death bid me, come to Thee.</p>
+              <p class="line">That I may praise You through all eternity</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="17" aria-label="Copy lyrics for Soul of Christ (Anima Christi)">Copy Lyrics</button>
+            <a href="#song-17" class="card-btn" data-jump-index="16">&larr; Prev Song</a>
+            <a href="#song-19" class="card-btn" data-jump-index="18">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <details id="sec-recessional" class="song-section print-break" open>
+      <summary class="section-toggle">
+        <span class="section-toggle-text">
+          <span class="section-toggle-title">Recessional Songs</span>
+          <span class="section-toggle-sub">Sending Forth Hymn / Recessional — 2 songs</span>
+        </span>
+        <span class="section-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="section-body">
+        <article id="song-19" class="song-card" data-song-index="18">
+          <div class="song-header">
+            <p class="song-meta">No. 19 &middot; Recessional Songs</p>
+            <h3 class="song-title">Pasko na Naman</h3>
+            <p class="song-subtitle">Sending Forth Hymn / Recessional 1 — Tagalog</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">[Verse 1]</p>
+              <p class="line">Pasko na naman</p>
+              <p class="line">O, kay tulin ng araw</p>
+              <p class="line">Paskong nagdaan</p>
+              <p class="line">Tila ba kung kailan lang</p>
+              <p class="line">Ngayon ay Pasko</p>
+              <p class="line">Dapat pasalamatan</p>
+              <p class="line">Ngayon ay Pasko</p>
+              <p class="line">Tayo ay mag-awitan</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">[Chorus]</p>
+              <p class="line">Pasko (Pasko), Pasko (Pasko)</p>
+              <p class="line">Pasko na namang muli</p>
+              <p class="line">Tanging araw na ating pinakamimithi</p>
+              <p class="line">Pasko (Pasko), Pasko (Pasko)</p>
+              <p class="line">Pasko na namang muli</p>
+              <p class="line">Ang pag-ibig naghahari</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">[Verse 2]</p>
+              <p class="line">Pasko na naman</p>
+              <p class="line">O, kay tulin ng araw</p>
+              <p class="line">Paskong nagdaan</p>
+              <p class="line">Tila ba kung kailan lang</p>
+              <p class="line">Ngayon ay Pasko</p>
+              <p class="line">Dapat pasalamatan</p>
+              <p class="line">Ngayon ay Pasko</p>
+              <p class="line">Tayo ay mag-awitan</p>
+            </div>
+            <div class="lyric-block is-chorus">
+              <p class="block-label">[Repeat Chorus (2x)]</p>
+              <p class="line">Pasko (Pasko), Pasko (Pasko)</p>
+              <p class="line">Pasko na namang muli</p>
+              <p class="line">Tanging araw nating pinakamimithi</p>
+              <p class="line">Pasko (Pasko), Pasko (Pasko)</p>
+              <p class="line">Pasko na namang muli</p>
+              <p class="line">Ang pag-ibig naghahari</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="18" aria-label="Copy lyrics for Pasko na Naman">Copy Lyrics</button>
+            <a href="#song-18" class="card-btn" data-jump-index="17">&larr; Prev Song</a>
+            <a href="#song-20" class="card-btn" data-jump-index="19">Next Song &rarr;</a>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+
+        <article id="song-20" class="song-card" data-song-index="19">
+          <div class="song-header">
+            <p class="song-meta">No. 20 &middot; Recessional Songs</p>
+            <h3 class="song-title">Joy to the World</h3>
+            <p class="song-subtitle">Sending Forth Hymn / Recessional 2 — English</p>
+          </div>
+          <div class="song-lyrics">
+            <div class="lyric-block">
+              <p class="block-label">Verse 1</p>
+              <p class="line">Joy to the world! the Lord is come;</p>
+              <p class="line">Let earth receive her King;</p>
+              <p class="line">Let every heart prepare Him room,</p>
+              <p class="line">and heaven and nature sing,</p>
+              <p class="line">and heaven and nature sing,</p>
+              <p class="line">and heaven, and heaven and nature sing.</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">Verse 2</p>
+              <p class="line">Joy to the earth! the Savior reigns;</p>
+              <p class="line">Let men their songs employ;</p>
+              <p class="line">while fields and floods,</p>
+              <p class="line">rocks, hills and plains</p>
+              <p class="line">Repeat the sounding joy,</p>
+              <p class="line">Repeat the sounding joy,</p>
+              <p class="line">Repeat, repeat the sounding joy.</p>
+            </div>
+            <div class="lyric-block">
+              <p class="block-label">Verse 3</p>
+              <p class="line">He rules the world with truth and grace,</p>
+              <p class="line">and makes the nations prove</p>
+              <p class="line">the glories of His righteousness,</p>
+              <p class="line">and wonders of His love,</p>
+              <p class="line">and wonders of His love,</p>
+              <p class="line">and wonders, wonders of His love</p>
+            </div>
+          </div>
+          <div class="song-actions">
+            <button type="button" class="card-btn card-btn-copy js-only" data-copy-index="19" aria-label="Copy lyrics for Joy to the World">Copy Lyrics</button>
+            <a href="#song-19" class="card-btn" data-jump-index="18">&larr; Prev Song</a>
+            <span class="card-btn is-disabled" aria-disabled="true">Next Song &rarr;</span>
+            <a href="#table-of-contents" class="card-btn">TOC</a>
+          </div>
+        </article>
+      </div>
+    </details>
+    </div>
+
+    <footer>
+      <p><strong>Our Lady of the Holy Rosary Catholic Church</strong></p>
+      <p>2227 Highway 39 North, Louisburg NC &middot; <a href="tel:+19193400556">919-340-0556</a></p>
+      <p>Christmas Eve &middot; Thursday, December 24, 2026 &middot; 10:00 PM</p>
+      <p style="margin-top: 12px;">
+        <a href="#home" class="small-btn">Back to Top</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Floating Back to Top Link (always works as pure HTML anchor) -->
+  <a href="#home" class="back-to-top" id="btnBackToTop" aria-label="Back to top">&uarr; Top</a>
+
+  <!-- Sticky Bottom Prev/Next Navigation (real <a> links work even without JS!) -->
+  <nav class="bottom-nav" aria-label="Song navigation">
+    <div class="bottom-nav-inner">
+      <a href="#song-1" class="nav-btn" id="btnPrevSong" aria-label="Previous Song">&larr; Prev</a>
+      <div class="bottom-status" id="bottomStatus" aria-live="polite">
+        <span id="songCounter">20 songs &middot; Sequence Order</span>
+        <strong id="songCurrentTitle">Christmas in Our Hearts</strong>
+      </div>
+      <a href="#song-2" class="nav-btn" id="btnNextSong" aria-label="Next Song">Next &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Share Modal (JS progressive enhancement) -->
+  <div id="shareModal" class="modal-backdrop js-only" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <h3 id="shareModalTitle">Share This Songbook</h3>
+      <p style="margin: 0; font-size: 14px; color: var(--text-muted);">
+        Attach <strong>Filipino_Christmas_Choir_Songbook_2026.html</strong> in Facebook Messenger with this message:
+      </p>
+      <textarea id="shareTextArea" class="modal-textarea" readonly>Filipino Christmas Choir Songbook 2026 — Our Lady of the Holy Rosary (Louisburg, NC).
+Christmas Eve English Mass with Filipino Christmas Songs
+Thursday, December 24, 2026 · 10:00 PM
+
+How to open:
+Download this HTML file from Messenger, save it to your phone, and open it using Safari or Chrome. Works offline anytime with no app or login required!</textarea>
+      <div class="modal-actions">
+        <button type="button" class="small-btn" id="btnCopyShareMsg">Copy Message</button>
+        <button type="button" class="nav-btn" id="btnCloseShareModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast js-only" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Mark JS active so enhanced controls appear (never shown as dead buttons when JS is blocked) */
+      try {
+        document.documentElement.classList.add("js-enabled");
+      } catch (e) {
+        return;
+      }
+
+      var SECTION_IDS = ["sec-caroling","sec-mass","sec-recessional"];
+      var SONGS = [{"id":"song-1","num":1,"section":"sec-caroling","category":"Christmas Caroling","title":"Christmas in Our Hearts","subtitle":"Solo & ALL","blocks":[{"type":"verse","label":"(Solo)","lines":["Whenever I see girls and boys selling lanterns on the street","I remember the child in the manger as he sleeps","Wherever there are people giving gifts, exchanging cards","I believe that Christmas is truly in their hearts"]},{"type":"verse","lines":["Let's light our Christmas trees for a bright tomorrow","Where nations are at peace, and all are one in God"]},{"type":"chorus","label":"(ALL)","lines":["Let's sing Merry Christmas and a happy holiday","This season may we never forget the love we have for Jesus","Let him be the one to guide us as another new year starts","And may the spirit of Christmas be always in our hearts"]},{"type":"verse","label":"(Solo)","lines":["In every prayer and every song the community unites","Celebrating the birth of our savior Jesus Christ","Let love like that starlight on that first Christmas morn","Lead us back to the manger where Christ the child was born"]},{"type":"verse","lines":["So come let us rejoice, come and sing the Christmas carol","With one big joyful voice proclaim the name of the Lord"]},{"type":"chorus","label":"(ALL)","lines":["Let's sing Merry Christmas and a happy holiday","This season may we never forget the love we have for Jesus","Let him be the one to guide us as another new year starts","And may the spirit of Christmas be always in our hearts"]},{"type":"chorus","lines":["Let's sing Merry Christmas and a happy holiday","The season may we never forget the love we have for Jesus","Let him be the one to guide us as another new year starts","And may the spirit of Christmas be always in our hearts"]}]},{"id":"song-2","num":2,"section":"sec-caroling","category":"Filipino Christmas Medley (Part 1)","title":"Noche Buena","subtitle":"Christmas Medley — Tagalog","blocks":[{"type":"verse","label":"[Verse 1]","lines":["Kay sigla ng gabi","Ang lahat ay kay saya","Nagluto ang Ate ng manok na tinola","Sa bahay ng Kuya ay mayro'ng litsonan pa","Ang bawat tahanan may handang iba't-iba"]},{"type":"chorus","label":"[Chorus]","lines":["Tayo na giliw","Magsalo na tayo","Mayro'n na tayong","Tinapay at keso","'Di ba Noche Buena","Sa gabing ito","At bukas ay araw ng Pasko"]},{"type":"direction","text":"[Repeat Chorus]"},{"type":"pause","text":"PAUSE"}]},{"id":"song-3","num":3,"section":"sec-caroling","category":"Filipino Christmas Medley (Part 2)","title":"Sa May Bahay","subtitle":"Christmas Medley — Tagalog","blocks":[{"type":"verse","label":"[Verse 1]","lines":["Sa may bahay ang aming bati","Merry Christmas na maluwalhati","Ang pag-ibig, 'pag siyang naghari","Araw-araw ay magiging Paskong lagi"]},{"type":"verse","label":"[Verse 2]","lines":["Ang sanhi po ng pagparito","Hihingi po ng aginaldo","Kung sakaling kami'y perwisyo","Pasensiya na 'pagkat kami'y namamasko"]},{"type":"pause","text":"PAUSE"}]},{"id":"song-4","num":4,"section":"sec-caroling","category":"Filipino Christmas Medley (Part 3)","title":"Ang Pasko ay Sumapit","subtitle":"Christmas Medley — Tagalog","blocks":[{"type":"verse","label":"[Verse 1]","lines":["Ang Pasko ay sumapit","Tayo ay mangagsiawit","Ng magagandang himig","Dahil sa Diyos ay pag-ibig","Nang si Kristo'y isilang","May tatlong haring nagsidalaw","At ang bawat isa","Ay nagsipaghandog ng tanging alay"]},{"type":"chorus","label":"[Chorus]","lines":["Bagong taon ay magbagong-buhay","Nang lumigaya ang ating bayan","Tayo'y magsikap upang makamtan natin ang","Kasaganahan"]},{"type":"verse","label":"[Verse 2]","lines":["Tayo'y mangagsiawit","Habang ang mundo'y tahimik","Ang araw ay sumapit","Sa sanggol na dulot ng langit","Tayo ay magmahalan","Ating sundin ang gintong aral","At magbuhat ngayon","Kahit hindi Pasko ay magbigayan!"]},{"type":"chorus","label":"[Repeat Chorus and Verse 2]","lines":["At magbuhat ngayon","Kahit hindi Pasko ay magbigayan!"]}]},{"id":"song-5","num":5,"section":"sec-mass","category":"Entrance Song","title":"Come O Ye Faithful","subtitle":"English","blocks":[{"type":"verse","label":"[Verse 1]","lines":["O come, all ye faithful, joyful and triumphant,","O come ye, O come ye to Bethlehem!","Come, and behold Him, born the King of angels!"]},{"type":"chorus","label":"[Refrain]","lines":["O come, let us adore Him;","O come, let us adore Him;","O come, let us adore Him, Christ, the Lord!"]},{"type":"verse","label":"[Verse 2]","lines":["Sing, choirs of angels; sing in exultation;","sing, all ye citizens of heav'n above!","Glory to God, all glory in the highest!"]},{"type":"direction","text":"(Repeat refrain)"}]},{"id":"song-6","num":6,"section":"sec-mass","category":"Kyrie","title":"Panginoon, Maawa Ka","subtitle":"Kyrie Eleison — Tagalog","blocks":[{"type":"verse","lines":["Panginoon, maawa Ka. Panginoon, maawa Ka.","Panginoon, maa - wa Ka."]},{"type":"verse","lines":["Kristo, maawa Ka. Kristo, maawa Ka.","Kristo, Kristo, maawa Ka."]},{"type":"verse","lines":["Panginoon, maawa Ka. Panginoon, maawa Ka.","Panginoon, maawa Ka. Panginoon, maawa Ka."]}]},{"id":"song-7","num":7,"section":"sec-mass","category":"Gloria","title":"Glory to God in the Highest","subtitle":"English","blocks":[{"type":"verse","lines":["Glory to God in the highest,","and on earth peace to people of good will.","We praise you, we bless you,","we adore you, we glorify you,","we give you thanks for your great glory,","Lord God, heavenly King,","O God, almighty Father.","Lord Jesus Christ, Only Begotten Son,","Lord God, Lamb of God, Son of the Father,","you take away the sins of the world,","have mercy on us;","you take away the sins of the world,","receive our prayer;","you are seated at the right hand of the Father,","have mercy, have mercy on us.","For you alone are the Holy One,","you alone are the Lord,","you alone are the Most High, Jesus Christ,","with the Holy Spirit,","in the glory of God the Father.","Amen, amen."]}]},{"id":"song-8","num":8,"section":"sec-mass","category":"Responsorial Psalm","title":"First Reading, Psalm, Second Reading & Gospel","subtitle":"Liturgy of the Word","blocks":[{"type":"verse","lines":["FIRST READING....","PSALM....","SECOND READING....","GOSPEL..."]},{"type":"note","text":"No psalm lyrics were included in the reference document. Please follow the parish readings and responsorial psalm for the Mass."}]},{"id":"song-9","num":9,"section":"sec-mass","category":"Offertory","title":"Paghahandog ng Sarili","subtitle":"Preparation of Gifts / Offertory — Tagalog","blocks":[{"type":"verse","label":"[Verse 1]","lines":["Kunin Mo O Diyos, at tanggapin Mo.","Ang aking Kalayaan, ang aking kalooban,","Ang Isip at gunita ko, lahat ng hawak ko","Lahat ng loob ko. Lahat ay aking alay sa 'Yo."]},{"type":"verse","label":"[Verse 2]","lines":["Mula sa 'Yo ang lahat ng ito","Muli kong handog sa iyo, patnubayan Mo't","Paghariang lahat ayon sa kalooban mo.","Magutos Ka Panginoon ko, Dagling tatalima ako.","Ipagkaloob Mo lamang ang pag-ibig Mo","Ang lahat tatalikdan ko."]},{"type":"direction","text":"[Repeat Verse 2]"}]},{"id":"song-10","num":10,"section":"sec-mass","category":"Holy","title":"Holy Holy","subtitle":"Sanctus — English","blocks":[{"type":"verse","lines":["Holy, Holy, Holy, Lord God of hosts.","Heaven and earth are full of your glory.","Hosanna! Hosanna in the highest","Blessed is he who comes in the name of the Lord","Hosanna! Hosanna in the highest"]}]},{"id":"song-11","num":11,"section":"sec-mass","category":"Memorial Acclamation","title":"When We Eat This Bread","subtitle":"English","blocks":[{"type":"verse","lines":["When we eat this bread and drink this cup,","we proclaim your death, O Lord,","Until you come again."]}]},{"id":"song-12","num":12,"section":"sec-mass","category":"Great Amen","title":"The Great Amen","subtitle":"English","blocks":[{"type":"verse","lines":["A-men A-men Aa-men Aa-men","Aa-men"]}]},{"id":"song-13","num":13,"section":"sec-mass","category":"Our Father","title":"The Lord's Prayer","subtitle":"English","blocks":[{"type":"verse","lines":["Our Father, who art in heaven, hallowed be thy name; they kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread and forgive us our trespasses as we forgive those who trespass against us and lead us not into temptation but deliver us from evil."]}]},{"id":"song-14","num":14,"section":"sec-mass","category":"Agnus Dei","title":"Agnus Dei","subtitle":"Latin","blocks":[{"type":"verse","lines":["Agnus dei qui tollis peccata mundi: misererenovis","Agnus dei qui tollis peccata mundi: dona nobis pacem"]}]},{"id":"song-15","num":15,"section":"sec-mass","category":"Communion Songs","title":"Silent Night","subtitle":"Communion Song 1 — English","blocks":[{"type":"verse","label":"(Verse 1)","lines":["Silent night, holy night, All is calm, all is bright Round yon virgin mother and Child.","Holy Infant, so tender and mild, Sleep in heavenly peace, Sleep in heavenly peace."]},{"type":"verse","label":"(Verse 2)","lines":["Silent night, holy night, Shepherds quake at the sight;","Glories stream from heaven afar, Heavenly hosts sing Alleluia!","Christ the Savior is born, Christ the Savior is born!"]}]},{"id":"song-16","num":16,"section":"sec-mass","category":"Communion Songs","title":"Himig ng Pasko","subtitle":"Communion Song 2 — Tagalog","blocks":[{"type":"verse","label":"[Verse 1]","lines":["Malamig ang simoy ng hangin","Kay saya ng bawat damdamin","Ang tibok ng puso sa dibdib","Para bang hulog na ng langit"]},{"type":"chorus","label":"[Refrain]","lines":["Himig pasko'y laganap","Mayro'ng sigla ang lahat","Walang kalungkutan","Lubos ang kasiyahan"]},{"type":"verse","label":"[Verse 2]","lines":["Himig ng pasko'y umiiral","Sa loob ng bawat tahanan","Masaya ang mga tanawin","May awit ang simoy ng hangin"]},{"type":"verse","label":"[Ending]","lines":["Ang tibok ng puso sa dibdib","Para bang hulog na ng langit"]}]},{"id":"song-17","num":17,"section":"sec-mass","category":"Communion Songs","title":"O Holy Night","subtitle":"Communion Song 3 — English","blocks":[{"type":"verse","label":"(Verse 1)","lines":["O holy night! The stars are brightly shining,","It is the night of the dear Savior's birth.","Long lay the world in sin and error pining,","Till He appeared and the soul felt its worth.","A thrill of hope the weary world rejoices,","For yonder breaks a new and glorious morn.","Fall on your knees! Oh hear the angel voices!"]},{"type":"chorus","label":"(Chorus)","lines":["O night divine! O night when Christ was born.","O night, O holy night, O night divine!"]}]},{"id":"song-18","num":18,"section":"sec-mass","category":"Soul of Christ","title":"Soul of Christ (Anima Christi)","subtitle":"After Communion — English","blocks":[{"type":"verse","lines":["Soul of Christ bless me. Body of Christ, save me.","Blood of Christ, purify me.","Water flowing from His side, sanctify and wash me.","The Passion and cross of Christ, strengthens me.","Within Your wounds, hide me and keep me safe from my enemies","In hour of death bid me, come to Thee.","That I may praise You through all eternity"]}]},{"id":"song-19","num":19,"section":"sec-recessional","category":"Recessional Songs","title":"Pasko na Naman","subtitle":"Sending Forth Hymn / Recessional 1 — Tagalog","blocks":[{"type":"verse","label":"[Verse 1]","lines":["Pasko na naman","O, kay tulin ng araw","Paskong nagdaan","Tila ba kung kailan lang","Ngayon ay Pasko","Dapat pasalamatan","Ngayon ay Pasko","Tayo ay mag-awitan"]},{"type":"chorus","label":"[Chorus]","lines":["Pasko (Pasko), Pasko (Pasko)","Pasko na namang muli","Tanging araw na ating pinakamimithi","Pasko (Pasko), Pasko (Pasko)","Pasko na namang muli","Ang pag-ibig naghahari"]},{"type":"verse","label":"[Verse 2]","lines":["Pasko na naman","O, kay tulin ng araw","Paskong nagdaan","Tila ba kung kailan lang","Ngayon ay Pasko","Dapat pasalamatan","Ngayon ay Pasko","Tayo ay mag-awitan"]},{"type":"chorus","label":"[Repeat Chorus (2x)]","lines":["Pasko (Pasko), Pasko (Pasko)","Pasko na namang muli","Tanging araw nating pinakamimithi","Pasko (Pasko), Pasko (Pasko)","Pasko na namang muli","Ang pag-ibig naghahari"]}]},{"id":"song-20","num":20,"section":"sec-recessional","category":"Recessional Songs","title":"Joy to the World","subtitle":"Sending Forth Hymn / Recessional 2 — English","blocks":[{"type":"verse","label":"Verse 1","lines":["Joy to the world! the Lord is come;","Let earth receive her King;","Let every heart prepare Him room,","and heaven and nature sing,","and heaven and nature sing,","and heaven, and heaven and nature sing."]},{"type":"verse","label":"Verse 2","lines":["Joy to the earth! the Savior reigns;","Let men their songs employ;","while fields and floods,","rocks, hills and plains","Repeat the sounding joy,","Repeat the sounding joy,","Repeat, repeat the sounding joy."]},{"type":"verse","label":"Verse 3","lines":["He rules the world with truth and grace,","and makes the nations prove","the glories of His righteousness,","and wonders of His love,","and wonders of His love,","and wonders, wonders of His love"]}]}];
+
+      var BASE_FONT_PX = 18;
+      var MIN_FONT_PX = 14;
+      var MAX_FONT_PX = 30;
+      var FONT_STEP_PX = 2;
+
+      var state = {
+        fontSize: BASE_FONT_PX,
+        darkMode: false,
+        currentSongIndex: 0,
+        savedOpenBeforePrint: null
+      };
+
+      function storageGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v === null ? fallback : v;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function storageSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (err) {
+          /* Ignore on restricted WebViews / file:// */
+        }
+      }
+
+      var savedFont = parseInt(storageGet("olhr_songbook_font", ""), 10);
+      if (!isNaN(savedFont) && savedFont >= MIN_FONT_PX && savedFont <= MAX_FONT_PX) {
+        state.fontSize = savedFont;
+      }
+      state.darkMode = storageGet("olhr_songbook_dark", "0") === "1";
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("is-visible");
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(successMsg); },
+            function () { fallbackCopy(text, successMsg); }
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(ok ? successMsg : "Long-press the lyrics to copy.");
+        } catch (err) {
+          showToast("Long-press the lyrics to copy.");
+        }
+      }
+
+      function getPlainLyrics(song) {
+        var out = [song.title];
+        out.push("(" + song.category + (song.subtitle ? " — " + song.subtitle : "") + ")");
+        out.push("");
+        for (var i = 0; i < song.blocks.length; i++) {
+          var b = song.blocks[i];
+          if (b.type === "pause") {
+            out.push("--- " + b.text + " ---");
+            out.push("");
+          } else if (b.type === "direction") {
+            out.push(b.text);
+            out.push("");
+          } else if (b.type === "note") {
+            out.push("Note: " + b.text);
+            out.push("");
+          } else {
+            if (b.label) out.push(b.label);
+            for (var j = 0; j < b.lines.length; j++) out.push(b.lines[j]);
+            out.push("");
+          }
+        }
+        return out.join("\n").trim();
+      }
+
+      /* Precompute search text */
+      var searchBlobs = [];
+      for (var i = 0; i < SONGS.length; i++) {
+        var sg = SONGS[i];
+        var parts = [sg.title, sg.subtitle || "", sg.category];
+        for (var k = 0; k < sg.blocks.length; k++) {
+          var bl = sg.blocks[k];
+          if (bl.label) parts.push(bl.label);
+          if (bl.text) parts.push(bl.text);
+          if (bl.lines) {
+            for (var ln = 0; ln < bl.lines.length; ln++) parts.push(bl.lines[ln]);
+          }
+        }
+        searchBlobs.push(parts.join(" ").toLowerCase());
+      }
+
+      function setSectionOpen(sectionId, isOpen) {
+        var el = document.getElementById(sectionId);
+        if (!el) return;
+        if (isOpen) {
+          el.setAttribute("open", "");
+        } else {
+          el.removeAttribute("open");
+        }
+      }
+
+      function expandAll(isOpen) {
+        for (var i = 0; i < SECTION_IDS.length; i++) {
+          setSectionOpen(SECTION_IDS[i], isOpen);
+        }
+      }
+
+      function applyFontSize() {
+        document.documentElement.style.setProperty("--lyric-size", state.fontSize + "px");
+        var readout = document.getElementById("fontReadout");
+        if (readout) {
+          readout.textContent = Math.round((state.fontSize / BASE_FONT_PX) * 100) + "%";
+        }
+        storageSet("olhr_songbook_font", String(state.fontSize));
+      }
+
+      function applyTheme() {
+        var btn = document.getElementById("btnTheme");
+        if (state.darkMode) {
+          document.documentElement.classList.add("dark-mode");
+          if (btn) btn.textContent = "Light";
+        } else {
+          document.documentElement.classList.remove("dark-mode");
+          if (btn) btn.textContent = "Dark";
+        }
+        storageSet("olhr_songbook_dark", state.darkMode ? "1" : "0");
+      }
+
+      function updateCurrentSongUI(index) {
+        if (index < 0 || index >= SONGS.length) return;
+        state.currentSongIndex = index;
+        var song = SONGS[index];
+
+        var counter = document.getElementById("songCounter");
+        var titleEl = document.getElementById("songCurrentTitle");
+        var prevBtn = document.getElementById("btnPrevSong");
+        var nextBtn = document.getElementById("btnNextSong");
+
+        if (counter) counter.textContent = "Song " + (index + 1) + " of " + SONGS.length;
+        if (titleEl) titleEl.textContent = song.title;
+
+        if (prevBtn) {
+          var prevIdx = Math.max(0, index - 1);
+          prevBtn.setAttribute("href", "#" + SONGS[prevIdx].id);
+          prevBtn.classList.toggle("is-disabled", index === 0);
+          prevBtn.setAttribute("aria-disabled", index === 0 ? "true" : "false");
+        }
+        if (nextBtn) {
+          var nextIdx = Math.min(SONGS.length - 1, index + 1);
+          nextBtn.setAttribute("href", "#" + SONGS[nextIdx].id);
+          nextBtn.classList.toggle("is-disabled", index === SONGS.length - 1);
+          nextBtn.setAttribute("aria-disabled", index === SONGS.length - 1 ? "true" : "false");
+        }
+
+        var cards = document.querySelectorAll(".song-card");
+        for (var c = 0; c < cards.length; c++) {
+          var ci = parseInt(cards[c].getAttribute("data-song-index"), 10);
+          cards[c].classList.toggle("is-current", ci === index);
+        }
+
+        var links = document.querySelectorAll(".toc-link");
+        for (var l = 0; l < links.length; l++) {
+          var li = parseInt(links[l].getAttribute("data-toc-index"), 10);
+          links[l].classList.toggle("is-active", li === index);
+        }
+      }
+
+      function jumpToSong(index, shouldScroll) {
+        if (index < 0 || index >= SONGS.length) return;
+        var song = SONGS[index];
+        var card = document.getElementById(song.id);
+        if (card && card.classList.contains("is-hidden")) {
+          var inp = document.getElementById("searchInput");
+          if (inp) inp.value = "";
+          applySearch("");
+        }
+        setSectionOpen(song.section, true);
+        updateCurrentSongUI(index);
+        if (shouldScroll && card && typeof card.scrollIntoView === "function") {
+          try {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+          } catch (e) {
+            card.scrollIntoView(true);
+          }
+        }
+      }
+
+      function applySearch(raw) {
+        var q = (raw || "").trim().toLowerCase();
+        var matches = 0;
+        var secCounts = {};
+        for (var s = 0; s < SECTION_IDS.length; s++) secCounts[SECTION_IDS[s]] = 0;
+
+        for (var i = 0; i < SONGS.length; i++) {
+          var ok = q === "" || searchBlobs[i].indexOf(q) !== -1;
+          var card = document.getElementById(SONGS[i].id);
+          if (card) card.classList.toggle("is-hidden", !ok);
+          if (ok) {
+            matches++;
+            secCounts[SONGS[i].section]++;
+          }
+        }
+
+        for (var j = 0; j < SECTION_IDS.length; j++) {
+          var sid = SECTION_IDS[j];
+          var secEl = document.getElementById(sid);
+          if (!secEl) continue;
+          secEl.style.display = secCounts[sid] > 0 ? "" : "none";
+          if (q !== "" && secCounts[sid] > 0) setSectionOpen(sid, true);
+        }
+
+        var status = document.getElementById("searchStatus");
+        if (status) {
+          status.textContent = q === ""
+            ? "Showing all " + SONGS.length + " songs and Mass parts."
+            : "Found " + matches + " matching " + (matches === 1 ? "item" : "items") + " for \"" + raw.trim() + "\".";
+        }
+        var empty = document.getElementById("noResults");
+        if (empty) empty.style.display = matches === 0 ? "block" : "none";
+      }
+
+      function openShareModal() {
+        var m = document.getElementById("shareModal");
+        if (m) m.classList.add("is-open");
+      }
+      function closeShareModal() {
+        var m = document.getElementById("shareModal");
+        if (m) m.classList.remove("is-open");
+      }
+
+      function bind(id, evt, handler) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener(evt, handler);
+      }
+
+      function bindEvents() {
+        /* Copy buttons inside static song cards */
+        var copyBtns = document.querySelectorAll("[data-copy-index]");
+        for (var c = 0; c < copyBtns.length; c++) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              var idx = parseInt(btn.getAttribute("data-copy-index"), 10);
+              var song = SONGS[idx];
+              if (!song) return;
+              copyText(getPlainLyrics(song), "Copied \"" + song.title + "\" lyrics!");
+              var orig = btn.textContent;
+              btn.textContent = "Copied!";
+              setTimeout(function () { btn.textContent = orig; }, 1800);
+            });
+          })(copyBtns[c]);
+        }
+
+        /* Ensure jumping via TOC or card Prev/Next expands collapsed section */
+        var tocLinks = document.querySelectorAll(".toc-link");
+        for (var t = 0; t < tocLinks.length; t++) {
+          (function (link) {
+            link.addEventListener("click", function (e) {
+              var idx = parseInt(link.getAttribute("data-toc-index"), 10);
+              if (!isNaN(idx)) {
+                e.preventDefault();
+                jumpToSong(idx, true);
+              }
+            });
+          })(tocLinks[t]);
+        }
+
+        var jumpLinks = document.querySelectorAll("[data-jump-index]");
+        for (var jl = 0; jl < jumpLinks.length; jl++) {
+          (function (link) {
+            link.addEventListener("click", function (e) {
+              var idx = parseInt(link.getAttribute("data-jump-index"), 10);
+              if (!isNaN(idx)) {
+                e.preventDefault();
+                jumpToSong(idx, true);
+              }
+            });
+          })(jumpLinks[jl]);
+        }
+
+        bind("btnPrevSong", "click", function (e) {
+          e.preventDefault();
+          if (state.currentSongIndex > 0) jumpToSong(state.currentSongIndex - 1, true);
+        });
+        bind("btnNextSong", "click", function (e) {
+          e.preventDefault();
+          if (state.currentSongIndex < SONGS.length - 1) jumpToSong(state.currentSongIndex + 1, true);
+        });
+
+        bind("btnFontDec", "click", function () {
+          if (state.fontSize > MIN_FONT_PX) {
+            state.fontSize -= FONT_STEP_PX;
+            applyFontSize();
+          } else {
+            showToast("Minimum text size reached.");
+          }
+        });
+        bind("btnFontInc", "click", function () {
+          if (state.fontSize < MAX_FONT_PX) {
+            state.fontSize += FONT_STEP_PX;
+            applyFontSize();
+          } else {
+            showToast("Maximum text size reached.");
+          }
+        });
+
+        bind("btnTheme", "click", function () {
+          state.darkMode = !state.darkMode;
+          applyTheme();
+        });
+
+        bind("btnPrint", "click", function () {
+          try {
+            window.print();
+          } catch (err) {
+            showToast("Use your browser menu to print.");
+          }
+        });
+
+        bind("btnShare", "click", function () {
+          var msg =
+            "Filipino Christmas Choir Songbook 2026 — Our Lady of the Holy Rosary (Louisburg, NC).\n" +
+            "Christmas Eve English Mass with Filipino Christmas Songs\n" +
+            "Thursday, December 24, 2026 · 10:00 PM\n\n" +
+            "Download this HTML file from Messenger, save it to your phone, and open it using Safari or Chrome. Works offline anytime!";
+          if (navigator.share && typeof navigator.share === "function") {
+            navigator.share({
+              title: "Filipino Christmas Choir Songbook 2026",
+              text: msg
+            }).catch(function () {
+              openShareModal();
+            });
+          } else {
+            openShareModal();
+          }
+        });
+
+        bind("btnCloseShareModal", "click", closeShareModal);
+        bind("shareModal", "click", function (e) {
+          if (e.target === e.currentTarget) closeShareModal();
+        });
+        bind("btnCopyShareMsg", "click", function () {
+          var ta = document.getElementById("shareTextArea");
+          copyText(ta ? ta.value : "", "Share message copied!");
+        });
+
+        bind("btnExpandAll", "click", function () {
+          expandAll(true);
+          showToast("All sections expanded.");
+        });
+        bind("btnCollapseAll", "click", function () {
+          expandAll(false);
+          showToast("All sections collapsed.");
+        });
+
+        var searchInput = document.getElementById("searchInput");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            applySearch(searchInput.value);
+          });
+        }
+        bind("btnClearSearch", "click", function () {
+          if (searchInput) {
+            searchInput.value = "";
+            applySearch("");
+            searchInput.focus();
+          }
+        });
+        bind("btnResetSearch", "click", function () {
+          if (searchInput) {
+            searchInput.value = "";
+            applySearch("");
+          }
+        });
+
+        /* Scroll tracking for active song + Back to Top visibility */
+        var ticking = false;
+        window.addEventListener("scroll", function () {
+          if (ticking) return;
+          ticking = true;
+          var run = function () {
+            var btt = document.getElementById("btnBackToTop");
+            if (btt) btt.classList.toggle("is-visible", window.scrollY > 360);
+
+            var cards = document.querySelectorAll(".song-card:not(.is-hidden)");
+            var chosen = state.currentSongIndex;
+            for (var i = 0; i < cards.length; i++) {
+              var rect = cards[i].getBoundingClientRect();
+              if (rect.top <= 190) {
+                var parsed = parseInt(cards[i].getAttribute("data-song-index"), 10);
+                if (!isNaN(parsed)) chosen = parsed;
+              }
+            }
+            if (chosen !== state.currentSongIndex) updateCurrentSongUI(chosen);
+            ticking = false;
+          };
+          if (typeof window.requestAnimationFrame === "function") {
+            window.requestAnimationFrame(run);
+          } else {
+            run();
+          }
+        }, { passive: true });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeShareModal();
+        });
+
+        window.addEventListener("beforeprint", function () {
+          state.savedOpenBeforePrint = {};
+          for (var i = 0; i < SECTION_IDS.length; i++) {
+            var sid = SECTION_IDS[i];
+            var sec = document.getElementById(sid);
+            state.savedOpenBeforePrint[sid] = sec ? sec.hasAttribute("open") : true;
+            setSectionOpen(sid, true);
+          }
+        });
+        window.addEventListener("afterprint", function () {
+          if (!state.savedOpenBeforePrint) return;
+          for (var i = 0; i < SECTION_IDS.length; i++) {
+            var sid = SECTION_IDS[i];
+            setSectionOpen(sid, !!state.savedOpenBeforePrint[sid]);
+          }
+          state.savedOpenBeforePrint = null;
+        });
+      }
+
+      /* Run progressive enhancements */
+      applyFontSize();
+      applyTheme();
+      updateCurrentSongUI(0);
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>

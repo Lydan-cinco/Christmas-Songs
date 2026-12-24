@@ -1,0 +1,6 @@
+{
+  "name": "Our Lady of the Holy Rosary — Christmas Caroling & Mass Booklet",
+  "description": "Digital worship booklet, Filipino Christmas caroling lyrics, and Holy Mass order of service for Our Lady of the Holy Rosary in Louisburg, NC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

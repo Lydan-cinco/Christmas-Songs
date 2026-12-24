@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Download — Filipino Christmas Choir Songbook 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: #faf5eb;
+      color: #24191b;
+      font-family: Arial, Tahoma, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background-color: #ffffff;
+      border: 2px solid #c59b27;
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(79, 17, 28, 0.12);
+    }
+    .emblem {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .kicker {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7d5f0a;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+      color: #6d1a28;
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #5e4b4f;
+      line-height: 1.5;
+    }
+    .status {
+      margin: 0 0 20px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: #f3ead8;
+      font-size: 14px;
+      font-weight: bold;
+      color: #24191b;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      line-height: 50px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background-color: #6d1a28;
+      color: #ffffff;
+      border: 2px solid #6d1a28;
+    }
+    .btn-primary:hover {
+      background-color: #4f111c;
+    }
+    .btn-secondary {
+      background-color: #faf5eb;
+      color: #6d1a28;
+      border: 2px solid #c59b27;
+    }
+    .hint {
+      margin: 16px 0 0;
+      font-size: 12.5px;
+      color: #5e4b4f;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <svg class="emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" stroke="#c59b27" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M24 5L27.9 18.1L41 24L27.9 29.9L24 43L20.1 29.9L7 24L20.1 18.1L24 5Z" fill="#c59b27"/>
+      <rect x="22.4" y="16.5" width="3.2" height="15" rx="0.8" fill="#6d1a28"/>
+      <rect x="18.2" y="20.6" width="11.6" height="3.2" rx="0.8" fill="#6d1a28"/>
+    </svg>
+    <p class="kicker">Our Lady of the Holy Rosary</p>
+    <h1>Filipino Christmas Choir Songbook 2026</h1>
+    <p class="sub">
+      Christmas Eve &middot; Thursday, December 24, 2026 &middot; 10:00 PM<br />
+      2227 Highway 39 North, Louisburg NC
+    </p>
+
+    <div id="status" class="status">Starting automatic download&hellip;</div>
+
+    <a
+      id="downloadLink"
+      href="./Filipino_Christmas_Choir_Songbook_2026.html"
+      download="Filipino_Christmas_Choir_Songbook_2026.html"
+      class="btn btn-primary"
+    >
+      Download Songbook (.html)
+    </a>
+
+    <a
+      href="./Filipino_Christmas_Choir_Songbook_2026.html"
+      class="btn btn-secondary"
+    >
+      Open Songbook Now
+    </a>
+
+    <p class="hint">
+      If the download did not start automatically on your phone, tap <strong>Download Songbook (.html)</strong> above. After saving, open it in Safari or Chrome to use offline.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var link = document.getElementById('downloadLink');
+      var status = document.getElementById('status');
+      function trigger() {
+        try {
+          if (link) {
+            link.click();
+            if (status) {
+              status.textContent = 'Download started! Save the file and open it in Safari or Chrome.';
+            }
+          }
+        } catch (err) {
+          if (status) {
+            status.textContent = 'Tap the button below to download the songbook.';
+          }
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          setTimeout(trigger, 350);
+        });
+      } else {
+        setTimeout(trigger, 350);
+      }
+    })();
+  </script>
+</body>
+</html>

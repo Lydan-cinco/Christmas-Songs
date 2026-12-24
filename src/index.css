@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif-body: "Source Serif 4", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-lyrics {
+    font-family: var(--font-serif-body);
+  }
+}
+
+/* Smooth focus rings for keyboard navigation */
+@layer base {
+  :focus-visible {
+    outline: 2px solid #7F1D1D;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #D4AF6A;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print stylesheet for physical church booklet printing */
+@media print {
+  header,
+  .no-print,
+  aside {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  section[data-print-break="true"] {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #D6D3D1 !important;
+    box-shadow: none !important;
+  }
+
+  .qr-modal-overlay {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+
+  .qr-modal-card {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+}
